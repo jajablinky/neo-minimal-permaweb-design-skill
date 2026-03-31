@@ -34,4 +34,4 @@ Personal skills can live under `~/.claude/skills/<skill-name>/SKILL.md` and load
 
 ## License
 
-Add your license here.
+[MIT](LICENSE)
