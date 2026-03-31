@@ -1,6 +1,8 @@
 # Neo-Minimal Permaweb Skill
 
-Installable agent skill for the **Neo-Minimal Permaweb** UI system (flat, border-led, light-first interfaces).
+Installable agent skill for the **Neo-Minimal Permaweb** UI system: flat, border-led, light-first interfaces built on `shadcn/ui` with **`Luma`** as an aesthetic reference, overridden by the neo-minimal rules.
+
+**Canonical guide (full checklist, typography, accents, animation, three.js):** [`neo-minimal-permaweb-guide-luma.md`](neo-minimal-permaweb-guide-luma.md) at the repo root. The same content lives in [`skills/neo-minimal-permaweb-ui/guide.md`](skills/neo-minimal-permaweb-ui/guide.md) for the packaged skill.
 
 ## Install
 
