@@ -39,9 +39,9 @@ If a generated app does not need mint, read, or delegate-style pages, do not cre
 - Do not use shadows in the app UI.
 - Shadows may be used very sparingly only for things like tooltips, where layering clarity truly requires it.
 - Use no border radius anywhere.
-- Prefer borders and separators over decorative containers.
-- When content is related, use borders as separation rather than introducing large gaps.
-- Use spacing more sparingly and structurally, not to create soft card-like layouts.
+- Prefer clean structure over decorative containers.
+- Dashboards can rely more heavily on borders/separators; non-dashboard views should use fewer, more intentional divider moments.
+- Use spacing as a primary grouping tool outside dashboards; avoid soft card-like layouts while keeping divider density low.
 - The interface should feel flat, crisp, and gridded.
 - Do not overlap borders. Borders should align cleanly and resolve into a clear single edge.
 - Avoid doubled lines, stacked outlines, or competing border intersections.
@@ -71,30 +71,19 @@ Typography should feel quiet, flat, and highly readable.
 
 ---
 
-## 5) Accent Color System
+## 5) Neutral-Only Color System
 
-Use these families as available accent sources:
+Use grayscale + neutral tones only.
 
-- **Red**: `#CD0D34`, `#FD9069`, `#FFCDCD`, `#FFE4E4`
-- **Blue**: `#0072C8`, `#BDC9FF`, `#CDECFF`, `#E4F4FF`
-- **Green**: `#008F20`, `#D3FF8C`, `#CDFFD9`, `#E4FFEA`
-
-Accent usage rules:
-- If using any RGB accent family, choose **only one family per interface or screen context**:
-  - red **or**
-  - blue **or**
-  - green
-- Never mix red, blue, and green accents together in the same UI unless there is a very explicit reason.
-- Be very stingy with color usage.
-- Most of the interface should remain neutral.
+Neutral usage rules:
+- Do not use chromatic accent colors (no red, blue, green, purple, orange, etc.) in UI surfaces, controls, icons, or typography.
+- Keep the interface fully neutral-first and neutral-only.
 - Do not use color as the default background for buttons.
 - Buttons should be white or neutral by default.
-- Color may be used sparingly in icons, text emphasis, status moments, or small accents, but not everywhere.
-- Accent should support hierarchy, not dominate it.
-- Prefer darker shades for small moments of emphasis.
-- Use lighter shades only for subtle fills or highly restrained support states.
+- Use hierarchy, spacing, borders, icon shape, and typography (400/500) to communicate emphasis instead of color.
+- Status and semantic moments should remain neutral and rely on copy, iconography, and structure.
 
-The overall UI should read as neutral-first, not color-first.
+The overall UI should read as strictly neutral, never color-led.
 
 ---
 
@@ -122,13 +111,13 @@ Do not force blog pages into apps that do not need them. Only apply these patter
 - Any generated logo or visual should follow the same neo-minimal rules:
   - light-first
   - flat and restrained
-  - minimal color usage
+  - neutral-only (no chromatic accents)
   - no unnecessary glow, bloom, or dramatic effects
   - no rounded, soft, inflated visual language
 - Moving logos or animated visual marks should feel precise, quiet, and structural rather than flashy.
 - Motion graphics should support the identity of the product without overpowering the interface.
 - Prefer wireframe, line-based, grid-based, typographic, field-based, or simple geometric motion systems over decorative 3D spectacle.
-- If color is used in these visuals, remain very restrained and follow the single-accent-family rule where possible.
+- Keep these visuals neutral-only so they feel integrated with the interface system.
 - `three.js` visuals should feel like part of the product system, not like a separate landing-page gimmick.
 
 ---
@@ -158,13 +147,15 @@ Motion should never make the interface feel ornamental.
 
 ## 9) Layout and Separation Rules
 
-- Use separators generously where they improve clarity.
-- Prefer hard dividers, table rules, panel lines, and section borders over soft visual grouping.
-- If pieces of content belong together, separate them with borders rather than large amounts of empty space.
-- Use gaps when content is distinct, not as the default structure everywhere.
+- Use separators intentionally where they improve clarity.
+- Dashboard layouts: prefer hard dividers, table rules, panel lines, and shared section borders.
+- Non-dashboard layouts: avoid excessive hard dividers; default to spacing rhythm and introduce separators only at key transitions.
+- If pieces of content belong together, use subtle structural cues first; add borders when separation needs to be explicit.
+- Use gaps when content is distinct, and as a primary structure in non-dashboard pages.
 - Favor table-like, list-like, and grid-aligned organization when appropriate.
-- Panels, rows, tabs, and sections should often feel connected through shared borders.
-- Avoid floating-card compositions unless explicitly needed.
+- Panels, rows, tabs, and sections can feel connected through shared borders, especially in dashboard/data-heavy surfaces.
+- Avoid floating-card-heavy compositions unless explicitly needed.
+- If cards are used, keep them sparse, anchored, and flat.
 - Do not overlap borders between adjacent elements.
 - When two bordered elements meet, resolve them into a single clean divider rather than doubled edges.
 
@@ -173,12 +164,12 @@ Motion should never make the interface feel ornamental.
 ## 10) Button and Control Rules
 
 - Buttons should default to white or neutral backgrounds.
-- Do not use filled accent-color buttons as a default pattern.
-- Use borders, text contrast, and layout placement to establish emphasis before using color.
-- Colored icons may appear inside controls, but only selectively.
+- Do not use filled chromatic button backgrounds.
+- Use borders, text contrast, and layout placement to establish emphasis.
+- Keep icons inside controls neutral.
 - Keep controls flat and crisp.
 - Use no border radius on buttons, inputs, panels, tabs, or containers.
-- Inputs, search bars, tabs, and table controls should feel integrated into the border system of the page.
+- Inputs, search bars, tabs, and table controls should feel integrated into page structure (border-led in dashboards, lighter framing elsewhere).
 - Avoid nested border treatments that create heavy or overlapping outlines.
 
 ---
@@ -187,13 +178,13 @@ Motion should never make the interface feel ornamental.
 
 - Remove default rounded corners and use no border radius.
 - Remove default shadows except possibly very subtle tooltip shadows when necessary.
-- Keep button backgrounds neutral by default rather than using filled accent colors.
-- Use borders, separators, and layout structure as the main visual organization system.
+- Keep button backgrounds neutral by default and avoid chromatic fills.
+- Use layout structure first, then borders/separators as needed (heavier in dashboards, lighter in non-dashboard views).
 - Keep typography constrained to `DM Sans` and weights `400` and `500`.
 - Do not default to uppercase labels, tabs, buttons, or metadata.
-- Reduce unnecessary color, especially in badges, buttons, tabs, and icons.
+- Keep badges, buttons, tabs, and icons fully neutral.
 - Make components feel flatter, more gridded, and more architectural than stock `shadcn/ui`.
-- Prefer connected panel systems and shared borders over isolated card-like blocks.
+- Prefer connected panel systems and shared borders in dashboards; for non-dashboard pages, use more open composition with selective separators.
 - Ensure border systems resolve cleanly without overlapping strokes.
 - Use `Luma` from `shadcn/ui` as an aesthetic reference for calm polish and compositional refinement, but still follow this guide when conflicts arise.
 
@@ -214,18 +205,18 @@ When generating new screens or components:
 10. Keep the neo-minimal, light-first aesthetic.
 11. Do not use shadows in the app UI, except very sparingly for tooltips if necessary.
 12. Use no border radius anywhere.
-13. Use color very sparingly.
-14. Do not use color-filled button backgrounds by default.
-15. If accent is used, choose only one of red, green, or blue as the interface accent.
-16. Prefer neutral buttons, neutral surfaces, and mostly neutral icons.
-17. Use borders and separators as the primary organizational system.
-18. When content is related, prefer border-based separation over gaps.
+13. Use a neutral-only system with no chromatic accent colors.
+14. Do not use color-filled button backgrounds.
+15. Keep buttons, surfaces, icons, badges, and status moments neutral.
+16. Use layout, borders, spacing, and type hierarchy for emphasis instead of color.
+17. Dashboard screens: use borders and separators as a primary organizational system.
+18. Non-dashboard screens: prefer spacing rhythm first, then add occasional dividers for key structure.
 19. Do not overlap borders; resolve adjacent borders into a single clean edge.
 20. Use `three.js` for logos, custom moving graphics, generated images, or animated visual identity when needed.
 21. Mock content, placeholder logos, or abstract branded imagery may be created where real assets do not yet exist.
 22. Any `three.js` output should remain minimal, structural, and aligned with the flat border-based visual system.
 23. Preserve readability and hierarchy over decoration.
-24. Prefer flat, structured, grid-aligned layouts with restrained visual treatment.
+24. Prefer flat, structured, restrained layouts; apply denser border grids in dashboards and lighter separation in non-dashboard contexts.
 
 ---
 
@@ -243,12 +234,12 @@ When generating new screens or components:
 - [ ] No uppercase typography by default
 - [ ] No border radius
 - [ ] No shadows in the app UI, except possibly very subtle tooltip shadows when necessary
-- [ ] Accent colors limited to approved red, blue, or green families
-- [ ] Only one accent family is used sparingly per interface
+- [ ] UI uses neutral-only tones with no chromatic accent colors
 - [ ] Buttons are neutral by default, not color-filled
-- [ ] Color use is restrained and not applied everywhere
-- [ ] Borders and separators are used as the primary organization system
-- [ ] Related content is separated with borders more often than gaps
+- [ ] Icons, badges, tabs, and status styling remain neutral
+- [ ] Emphasis is achieved with structure, borders, spacing, and type hierarchy
+- [ ] Dashboard screens use stronger border/separator systems where appropriate
+- [ ] Non-dashboard screens keep divider usage minimal and intentional
 - [ ] Borders do not overlap or double up
 - [ ] Blog/read patterns are only used when relevant
 - [ ] `three.js` is used for logos or custom graphics when appropriate

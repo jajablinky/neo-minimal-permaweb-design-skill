@@ -5,7 +5,7 @@ description: Use this skill when designing or generating app UI, dashboards, edi
 
 # Neo-Minimal Permaweb UI
 
-Use this skill when generating interfaces that should feel flat, precise, light-first, border-led, and structurally minimal.
+Use this skill when generating interfaces that should feel flat, precise, light-first, and structurally minimal.
 
 For the full specification, checklist, and rationale, read `guide.md` in this skill folder (mirrors the repo root `neo-minimal-permaweb-guide-luma.md`).
 
@@ -24,23 +24,17 @@ For the full specification, checklist, and rationale, read `guide.md` in this sk
 - Do not use monospace fonts unless explicitly requested.
 - Use no border radius anywhere.
 - Do not use shadows in the app UI except very sparingly for tooltips if layering clarity requires it.
-- Flat, crisp, gridded; borders and separators are the primary layout system—prefer border separation for related content over large soft gaps.
+- Flat and crisp. For dashboards, use stronger grid/border structure. For non-dashboard screens, keep borders and dividers minimal and intentional.
 - Do not overlap borders; resolve adjacent areas into a single clean divider.
-- Keep color very stingy; neutral-first. Do not use filled accent-color buttons by default—buttons white or neutral.
-- If accent is used, choose **only one** family per interface or screen: red, blue, or green.
-
-## Accent families
-
-- Red: `#CD0D34`, `#FD9069`, `#FFCDCD`, `#FFE4E4`
-- Blue: `#0072C8`, `#BDC9FF`, `#CDECFF`, `#E4F4FF`
-- Green: `#008F20`, `#D3FF8C`, `#CDFFD9`, `#E4FFEA`
-
-Prefer darker shades for small emphasis; lighter shades only for subtle fills or restrained support states. Never mix red, blue, and green accents in one UI without an explicit reason.
+- Use neutral-only visuals: no chromatic accent colors in UI surfaces, controls, icons, or typography.
+- Keep buttons, badges, and status styling neutral; use layout, borders, and type weight for emphasis.
 
 ## Layout and controls
 
-- Prefer hard dividers, table rules, panel lines, and section borders over soft grouping or floating cards.
-- Inputs, tabs, search, and tables should feel integrated into the page border system; avoid nested heavy outlines.
+- Dashboard contexts: prefer hard dividers, table rules, panel lines, and shared section borders.
+- Non-dashboard contexts: avoid over-dividing; use spacing first, with occasional hard dividers only where clarity benefits.
+- Avoid floating-card-heavy compositions; if cards appear, keep them sparse and visually anchored (no soft/shadowed "floating" feel).
+- Inputs, tabs, search, and tables should integrate cleanly into surrounding structure; avoid nested heavy outlines.
 - Favor table-like, list-like, grid-aligned organization when appropriate.
 
 ## Typography
@@ -55,7 +49,7 @@ Prefer darker shades for small emphasis; lighter shades only for subtle fills or
 
 ## `shadcn/ui` adaptation
 
-- Strip radius and default shadows (tooltip exception only if needed); neutral button backgrounds; reduce color on badges, tabs, icons, and chrome.
+- Strip radius and default shadows (tooltip exception only if needed); neutral button backgrounds; keep badges, tabs, icons, and chrome neutral.
 - Use Luma standards for shadows.
 - Flatter, more gridded, more architectural than stock `shadcn/ui`; connected panels and shared borders over isolated cards.
 - Use loaders from shadcn
@@ -64,11 +58,12 @@ Prefer darker shades for small emphasis; lighter shades only for subtle fills or
 ## Graphics and three.js
 
 - Use `three.js` for logos, custom graphics, visual scenes, or image-like motion when needed; mock or abstract placeholders are acceptable if assets are missing.
-- Keep visuals light-first, flat, restrained, minimal color, no glow/bloom/inflated 3D unless asked; prefer wireframe, line, grid, typographic, or simple geometric motion over spectacle; align with the single-accent-family rule when color appears.
+- Keep visuals light-first, flat, restrained, neutral-only, no glow/bloom/inflated 3D unless asked; prefer wireframe, line, grid, typographic, or simple geometric motion over spectacle.
 
 ## Reference routes (style only)
 
 - `Luma` (shadcn/ui) — polish and composition, not a page to ship.
+- `https://github.com/jajablinky/neo-minimal-skill-site` — canonical reference implementation for non-dashboard spacing/divider balance and overall neo-minimal tone.
 - `https://ao.arweave.net/#/delegate`
 - `https://ao.arweave.net/#/mint`
 - `https://ao.arweave.net/#/read`
@@ -80,8 +75,8 @@ Do not force mint, delegate, read, or article flows unless the product needs the
 
 1. Start from a light-first, neutral interface.
 2. Build on `shadcn/ui` + `Luma` sensibility; override defaults to match this system.
-3. Keep color restrained and controls neutral; borders as the primary layout language.
-4. Use `three.js` for logos or branded motion when appropriate; keep output minimal and system-consistent.
+3. Keep the interface neutral-only and controls neutral; use stronger border systems for dashboards with lighter divider usage elsewhere.
+4. Use `three.js` for logos with branded motion; keep output minimal and system-consistent.
 5. Preserve clarity and hierarchy over decoration.
 
 ## Output expectation
